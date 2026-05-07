@@ -1,16 +1,44 @@
-# React + Vite
+# Blood-Connect
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A blood donor finder application built with React + Vite. This platform helps connect donors and recipients quickly, featuring search, filtering, and donor management capabilities.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse and search available blood donors
+- Filter by blood group and availability
+- Responsive UI with dark/light theme support
+- Admin panel for donor management
+- Donor registration
+- Real-time stats and availability tracking
+- Data persistence with localStorage
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 18 + Vite
+- **Styling:** CSS3 with CSS Variables
+- **State Management:** React Context API
+- **API:** randomuser.me (public API for mock donor data)
+- **Build Tool:** Vite
+- **Linting:** ESLint
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Start dev server: `npm run dev`
+4. Build for production: `npm run build`
+
+## Project Structure
+
+```
+src/
+├── components/     # Reusable UI components
+├── pages/         # Page components (Dashboard, Admin, Register)
+├── context/       # React Context for global state
+├── utils/         # Helper functions and API integration
+└── index.css      # Global styles with animations
+```
+
+## API Documentation
+
+See [API_INFO.md](./API_INFO.md) for details on the public APIs used.
