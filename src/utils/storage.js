@@ -2,6 +2,7 @@ const KEYS = {
   REGISTERED: 'bloodlink_registered_donors',
   FAVOURITES: 'bloodlink_favourites',
   THEME: 'bloodlink_theme',
+  USER_REGISTERED: 'bloodlink_user_registered',
 };
 
 export function getRegisteredDonors() {
@@ -61,4 +62,12 @@ export function getTheme() {
 
 export function saveTheme(theme) {
   localStorage.setItem(KEYS.THEME, theme);
+}
+
+export function isUserRegistered() {
+  return localStorage.getItem(KEYS.USER_REGISTERED) === 'true';
+}
+
+export function setUserRegistered() {
+  localStorage.setItem(KEYS.USER_REGISTERED, 'true');
 }

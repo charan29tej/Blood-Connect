@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BLOOD_GROUPS } from '../utils/api';
-import { addRegisteredDonor } from '../utils/storage';
+import { addRegisteredDonor, setUserRegistered } from '../utils/storage';
 import { useToast } from '../context/ToastContext';
 
 export default function Register() {
@@ -73,6 +73,7 @@ export default function Register() {
     };
 
     addRegisteredDonor(newDonor);
+    setUserRegistered();
     showToast(`${name.trim()} registered successfully!`, 'success');
     handleClear();
     navigate('/');

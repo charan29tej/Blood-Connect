@@ -1,15 +1,19 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { fetchDonorsFromAPI } from '../utils/api';
 import { getDonorStats } from '../utils/filters';
 import {
   getRegisteredDonors,
   removeRegisteredDonor,
   updateDonorAvailability,
+  isUserRegistered,
 } from '../utils/storage';
 import { useToast } from '../context/ToastContext';
 
 export default function Admin() {
   const showToast = useToast();
+  const navigate = useNavigate();
+  const hasAccess = isUserRegistered();
 
   const [apiDonors, setApiDonors] = useState([]);
   const [localDonors, setLocalDonors] = useState([]);
@@ -33,13 +37,15 @@ export default function Admin() {
 
   // Load data
   useEffect(() => {
+    if (!hasAccess) return;
+
     setLocalDonors(getRegisteredDonors());
 
     fetchDonorsFromAPI(20)
       .then(donors => setApiDonors(donors))
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [hasAccess]);
 
   const handleToggleAvailability = useCallback((id) => {
     const donor = allDonors.find(d => d.id === id);
@@ -74,6 +80,22 @@ export default function Admin() {
 
     showToast(`${donor.name} removed from registry`, 'info');
   }, [allDonors, showToast]);
+
+  // Access gate — shown after all hooks are declared
+  if (!hasAccess) {
+    return (
+      <section className="page-section" id="section-admin">
+        <div className="access-denied">
+          <div className="access-denied-icon">🔒</div>
+          <h2>Admin Access Restricted</h2>
+          <p>You need to register as a donor before you can access the admin panel.</p>
+          <button className="btn btn-primary" onClick={() => navigate('/register')}>
+            ➕ Register as Donor
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="page-section" id="section-admin">
